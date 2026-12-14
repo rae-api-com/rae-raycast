@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { searchWord, getDailyWord, getRandomWord, ApiError } from "./rae";
+import { searchWord, getDailyWord, getRandomWord, searchLemario, ApiError } from "./rae";
 
 // Set longer timeout for API calls (allows for rate-limit retries)
 jest.setTimeout(30000);
@@ -144,6 +144,37 @@ describe("RAE API", () => {
       expect(callsBeforeDeadline).toBe(1);
       expect(fetchSpy).toHaveBeenCalledTimes(2);
       expect(result.word).toBe("casa");
+    });
+  });
+
+  describe("searchLemario", () => {
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    function newTestFetch(status: number, payload: unknown) {
+      return jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response(JSON.stringify(payload), { status }));
+    }
+
+    it("sends the pattern encoded and returns the page", async () => {
+      const page = {
+        words: [{ word: "canción", difficulty: "easy" }, { word: "zaque" }],
+        total: 2,
+        limit: 100,
+        offset: 0,
+      };
+      const fetchSpy = newTestFetch(200, { ok: true, data: page });
+
+      const result = await searchLemario("*ción");
+
+      expect(fetchSpy).toHaveBeenCalledWith("https://rae-api.com/api/lemario?pattern=*ci%C3%B3n");
+      expect(result).toEqual(page);
+    });
+
+    it("rejects when the API refuses the pattern", async () => {
+      newTestFetch(400, { ok: false, error: "INVALID_PATTERN" });
+
+      await expect(searchLemario("ca%")).rejects.toThrow("Request error");
     });
   });
 });
