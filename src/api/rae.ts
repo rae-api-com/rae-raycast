@@ -124,6 +124,22 @@ export interface Word {
   word: string;
 }
 
+// Usage frequency band of a lemma; absent when the frequency is unknown
+export type Difficulty = "easy" | "medium" | "hard" | "very_hard";
+
+export interface LemarioWord {
+  word: string;
+  difficulty?: Difficulty;
+}
+
+// One page of a lemario search, with the total it was cut from
+export interface LemarioPage {
+  words: LemarioWord[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
 export interface ApiResponse<T = unknown> {
   ok: boolean;
   data: T;
@@ -223,4 +239,11 @@ export const getRandomWord = async (minLength?: number, maxLength?: number): Pro
 
   const res = await makeApiRequest<Word>(url);
   return searchWord(res.word);
+};
+
+// Lemmas that match a pattern: "_" or "?" is one character and "*" any run
+// of characters ("c_s_", "*ción"). Tildes are ignored.
+export const searchLemario = async (pattern: string): Promise<LemarioPage> => {
+  const params = new URLSearchParams({ pattern });
+  return makeApiRequest<LemarioPage>(`${API_BASE_URL}/api/lemario?${params.toString()}`);
 };

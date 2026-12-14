@@ -9,6 +9,7 @@ Search words in the Royal Spanish Academy dictionary directly from Raycast. Get 
 - Show expressions and idioms (locuciones)
 - Show the word of the day
 - Get random words
+- Find words by pattern, for crosswords and word games
 - Quickly copy definitions
 
 ## Commands
@@ -16,6 +17,7 @@ Search words in the Royal Spanish Academy dictionary directly from Raycast. Get 
 - `Query RAE word`: Look up a word in the RAE dictionary
 - `Query RAE word of the day`: Displays the word of the day
 - `Query random RAE word`: Shows a random word from the dictionary
+- `Search words by pattern in RAE`: Lists the words that match a pattern such as `c_s_` or `*ción` (`_` is one letter, `*` any run of letters)
 
 ## Configuration
 

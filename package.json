@@ -33,6 +33,13 @@
       "subtitle": "RAE Dictionary",
       "description": "Query a random word from the RAE dictionary",
       "mode": "view"
+    },
+    {
+      "name": "query-rae-lemario",
+      "title": "Search Words by Pattern in RAE",
+      "subtitle": "RAE Dictionary",
+      "description": "Find the words of the RAE dictionary that match a pattern such as c_s_ or *ción",
+      "mode": "view"
     }
   ],
   "dependencies": {

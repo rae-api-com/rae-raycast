@@ -9,6 +9,7 @@
 - Distinguish homonym entries
 - Show category and gender tags in the results list
 - Added an action to open the word on the RAE website
+- Added Command `Search Words by Pattern in RAE`
 - Retry API requests when rate limited
 - Updated all dependencies and removed `node-fetch` in favor of native `fetch`
 
